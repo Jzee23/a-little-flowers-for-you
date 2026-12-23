@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You, My Lily, Aki</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(
+            circle at 50% 38%,
+            #7a3b63,
+            #3b1b3f 55%,
+            #1c0f2b
+          )
+          fixed;
+        color: #ffeef4;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        text-align: center;
+        overflow-x: hidden;
+      }
+      .scene {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 28px 16px;
+        position: relative;
+        z-index: 1;
+        transition:
+          opacity 0.7s,
+          transform 0.7s;
+      }
+      .scene.out {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1 {
+        font:
+          400 clamp(2.4rem, 9vw, 3.6rem)/1.2 "Parisienne",
+          cursive;
+        text-shadow: 0 0 22px #ff9ec488;
+      }
+      .sub {
+        font-style: italic;
+        font-size: 1.25rem;
+        color: #f3c3d5;
+      }
+      svg {
+        width: min(380px, 94vw);
+        height: auto;
+        max-height: 56vh;
+        overflow: visible;
+        margin: 8px 0;
+      }
+      .stem {
+        fill: none;
+        stroke: #8fb38a;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw 1.4s forwards;
+      }
+      .bloom {
+        transform: scale(0);
+        animation: bloom 1.3s cubic-bezier(0.2, 1.3, 0.4, 1) forwards;
+      }
+      .sway {
+        transform-origin: 180px 370px;
+        animation: sway 6s ease-in-out infinite;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes bloom {
+        from {
+          transform: scale(0) rotate(-60deg);
+        }
+        to {
+          transform: scale(1) rotate(0);
+        }
+      }
+      @keyframes sway {
+        50% {
+          transform: rotate(1.8deg);
+        }
+      }
+      button {
+        margin-top: 18px;
+        padding: 13px 32px;
+        border-radius: 40px;
+        border: 1px solid #ffd3e2;
+        background: #f7a8c4;
+        color: #3b1b3f;
+        font:
+          500 1.25rem "Cormorant Garamond",
+          Georgia,
+          serif;
+        cursor: pointer;
+        box-shadow: 0 0 26px #f7a8c477;
+        transition: transform 0.25s;
+      }
+      button:hover {
+        transform: translateY(-3px);
+      }
+      button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .paper {
+        width: min(540px, 100%);
+        background: #fffaf4;
+        color: #5a2b45;
+        border-radius: 6px;
+        padding: clamp(26px, 6vw, 48px);
+        text-align: left;
+        font-size: 1.3rem;
+        line-height: 1.7;
+        box-shadow:
+          0 25px 60px #0007,
+          inset 0 0 0 8px #fffaf4,
+          inset 0 0 0 9px #e9b7c8;
+        animation: open 1s ease both;
+      }
+      .paper h2 {
+        font:
+          400 2.2rem "Parisienne",
+          cursive;
+        color: #a94871;
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      .paper p {
+        margin-bottom: 14px;
+      }
+      .sign {
+        text-align: right;
+        font-style: italic;
+      }
+      @keyframes open {
+        from {
+          opacity: 0;
+          transform: translateY(60px) rotate(-2deg);
+        }
+      }
+      .fall {
+        position: fixed;
+        top: -20px;
+        width: 12px;
+        height: 18px;
+        background: #f9bdd2;
+        border-radius: 80% 0 80% 0;
+        opacity: 0.55;
+        animation: fall linear infinite;
+        pointer-events: none;
+      }
+      @keyframes fall {
+        to {
+          transform: translate(60px, 110vh) rotate(420deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01s !important;
+          animation-delay: 0s !important;
+          animation-iteration-count: 1 !important;
+        }
+        .fall {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scene" id="garden">
+      <h1>Lilies, Your Favorite Flowers</h1>
+      <p class="sub">
+        Just a little something for you before this year ends...
+      </p>
+      <svg
+        id="bouquet"
+        viewBox="0 0 360 390"
+        role="img"
+        aria-label="A bouquet of pink lilies"
+      >
+        <defs>
+          <radialGradient
+            id="pet"
+            gradientUnits="userSpaceOnUse"
+            cx="0"
+            cy="0"
+            r="66"
+          >
+            <stop offset="0" stop-color="#e0548c" />
+            <stop offset=".5" stop-color="#f9b4cd" />
+            <stop offset="1" stop-color="#fff8fa" />
+          </radialGradient>
+        </defs>
+      </svg>
+      <button id="openBtn">Open my letter</button>
+    </main>
+
+    <main class="scene" id="letter" hidden>
+      <article class="paper">
+        <h2>A Little Something for You, Aki 🤍</h2>
+        <p>
+          Hi, Aki! I just want to tell you something. You've become someone
+          really special to me, and I hope these little lilies can make you
+          smile, even just a little.
+        </p>
+        <p>
+          I've actually wanted to tell you all of this for a while now, but I
+          never really got the chance to say it to you in person. So I thought,
+          why not make a little website to express the things I've been wanting
+          to tell you? I just want to let you know how I feel before this year
+          ends.
+        </p>
+        <p>
+          Honestly, I'm really happy that I got to meet you, kahit isang beses
+          pa lang at saglit lang tayo nagkasama.
+        </p>
+        <p>
+          Remember when we first met? Hahaha. I was honestly so nervous that
+          time. I was so surprised when I finally saw you in person, and I
+          couldn't help but think na you're even prettier in person. But more
+          than that, I genuinely had a lot of fun spending time with you.
+        </p>
+        <p>
+          I know hindi pa tayo masyadong nagkakasama, but from that little time
+          we spent together, I already knew that I wanted to spend more time
+          with you. Ang saya mo kasama, ang gaan ng presence mo, and there's
+          just something about you that makes even the simplest moments feel
+          special.
+        </p>
+        <p>
+          Sana mas marami pa tayong pagkakataon na magkasama, not just for a few
+          hours, but for longer conversations, random food trips, night walks,
+          and little adventures that we can look back on someday.
+        </p>
+        <p>
+          I know there's still so much I don't know about you, and honestly,
+          that's one of the things I'm looking forward to. I want to learn about
+          your favorite things, your interests, your dreams, the things that
+          make you happy, and even the little things you think aren't worth
+          telling. I want to hear about your random thoughts, your stories, your
+          good days, and even the moments when you just feel like sharing how
+          your day went.
+        </p>
+        <p>
+          I don't want to just know the things that everyone already knows about
+          you. I want to get to know you beyond those little introductions. I
+          want to understand what makes you who you are, little by little, at
+          your own pace.
+        </p>
+        <p>
+          And I hope you know that my intentions toward you are genuine and
+          sincere. I'm not saying all these things just because I want to
+          impress you. I genuinely want to get to know you, spend more time with
+          you, and create meaningful memories together. I know we still have a
+          long way to go, but I'm willing to take my time because I believe that
+          getting to know someone is something you shouldn't rush.
+        </p>
+        <p>
+          I don't know exactly what the future holds, and I don't want to make
+          promises about things that haven't happened yet. But one thing I know
+          is that I would really love the chance to pursue you. I want to show
+          you through my actions, not just my words, how genuine my intentions
+          are.
+        </p>
+        <p>
+          No pressure, no rushing, and no expectations for you to figure
+          everything out right away. I just want to give this a chance and see
+          where it takes us.
+        </p>
+        <p>
+          If there's one thing I hope for, it's that we get to make more
+          memories together: more random conversations, more laughs, more food
+          trips, more walks, and hopefully, more moments where we get to know
+          each other a little better.
+        </p>
+        <p>
+          Thank you for being someone I've become genuinely happy to know. You
+          might not realize it, but meeting you has been one of the unexpected
+          things I'm really grateful for this year. And if I could wish for one
+          thing this coming year, it would be to have more opportunities to
+          spend time with you and get to know you even more.
+        </p>
+        <p>
+          I hope these lilies remind you that someone is genuinely happy to have
+          crossed paths with you.
+        </p>
+        <p>
+          <strong>Merry Christmas, Aki!</strong> I hope the coming year brings
+          you happiness, beautiful opportunities, and everything your heart
+          wishes for. And hopefully, I'll get to be part of some of those
+          beautiful memories, too.
+        </p>
+        <p>
+          <strong>Happy New Year in advance!</strong> Here's to more stories,
+          more memories, and hopefully, more moments together.
+        </p>
+        <p>
+          P.S. I hope you like the lilies. I know they're just flowers, but I
+          wanted to give you something beautiful because you deserve something
+          beautiful, too. 🤍
+        </p>
+        <p class="sign">With love,<br />Someone who thinks you're special ♡</p>
+      </article>
+      <button id="backBtn">Back to the flowers 🌷</button>
+    </main>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("bouquet");
+      function add(parent, tag, attrs) {
+        const el = document.createElementNS(NS, tag);
+        for (const k in attrs) el.setAttribute(k, attrs[k]);
+        parent.appendChild(el);
+        return el;
+      }
+      const all = add(svg, "g", { class: "sway" });
+      // x, y, size, delay
+      const flowers = [
+        [75, 135, 0.85, 0.9],
+        [285, 130, 0.85, 1.2],
+        [180, 72, 1, 1.5],
+        [115, 210, 0.8, 1.8],
+        [248, 208, 0.8, 2.1],
+        [180, 160, 1.05, 2.5],
+      ];
+
+      flowers.forEach(([x, y], i) => {
+        add(all, "path", {
+          class: "stem",
+          pathLength: 1,
+          d: `M${180 + (i - 2.5) * 9} 378 Q180 300 ${x} ${y}`,
+          style: `animation-delay:${i * 0.15}s`,
+        });
+      });
+      [-1, 1].forEach((s) =>
+        add(all, "path", {
+          d: "M0 0 C35 -20 60 -70 62 -120 C25 -95 0 -50 0 0",
+          fill: "#5f8a68",
+          transform: `translate(180 320) scale(${s} 1) rotate(12)`,
+        }),
+      );
+
+      flowers.forEach(([x, y, size, delay], i) => {
+        const place = add(all, "g", {
+          transform: `translate(${x} ${y}) scale(${size}) rotate(${i * 17})`,
+        });
+        const f = add(place, "g", {
+          class: "bloom",
+          style: `animation-delay:${delay}s`,
+        });
+        [0, 120, 240, 60, 180, 300].forEach((a) => {
+          const p = add(f, "g", { transform: `rotate(${a})` });
+          add(p, "path", {
+            d: "M0 0 C-30 -16 -24 -48 0 -68 C24 -48 30 -16 0 0",
+            fill: "url(#pet)",
+            stroke: "#e98bb0",
+            "stroke-width": 0.8,
+          });
+          add(p, "path", {
+            d: "M0 -6 Q3 -30 0 -54",
+            fill: "none",
+            stroke: "#d6457f",
+            "stroke-width": 1.2,
+          });
+          [
+            [-6, -20],
+            [6, -26],
+            [-3, -32],
+          ].forEach(([cx, cy]) =>
+            add(p, "circle", { cx, cy, r: 1.3, fill: "#b72e68" }),
+          );
+        });
+        [-50, -15, 20, 60, 150].forEach((a) => {
+          const s = add(f, "g", { transform: `rotate(${a})` });
+          add(s, "path", {
+            d: "M0 0 Q7 -16 2 -31",
+            fill: "none",
+            stroke: "#fff1c9",
+            "stroke-width": 1.5,
+          });
+          add(s, "ellipse", {
+            cx: 2,
+            cy: -32,
+            rx: 4.5,
+            ry: 2.2,
+            fill: "#c9772f",
+          });
+        });
+      });
+
+      // ribbon
+      add(all, "path", {
+        d: "M180 326 C140 296 126 350 180 334 C234 350 220 296 180 326 M176 334 L154 376 M184 334 L206 376",
+        fill: "none",
+        stroke: "#f7a8c4",
+        "stroke-width": 9,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      });
+      add(all, "circle", { cx: 180, cy: 330, r: 9, fill: "#e57fa6" });
+
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("i");
+        p.className = "fall";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDuration = 8 + Math.random() * 8 + "s";
+        p.style.animationDelay = -Math.random() * 12 + "s";
+        document.body.appendChild(p);
+      }
+
+      const garden = document.getElementById("garden");
+      const letter = document.getElementById("letter");
+      function swap(from, to) {
+        from.classList.add("out");
+        setTimeout(() => {
+          from.hidden = true;
+          from.classList.remove("out");
+          to.hidden = false;
+          window.scrollTo(0, 0);
+        }, 700);
+      }
+      document.getElementById("openBtn").onclick = () => swap(garden, letter);
+      document.getElementById("backBtn").onclick = () => swap(letter, garden);
+    </script>
+  </body>
+</html>
